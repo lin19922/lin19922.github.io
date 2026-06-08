@@ -73,12 +73,39 @@ button{
 .label{
   font-weight:bold;
   color:#ff4d88;
+  
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:15px;
 }
 
+.info-box{
+  background:white;
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(0,0,0,0.05);
+}
+
+.info-title{
+  color:#ff4d88;
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.info-data{
+  font-size:20px;
+  font-weight:bold;
+  color:#333;
+}
 .clock{
   margin-top:10px;
   color:#666;
-  font-size:14px;
+  font-size:16px;
 }
 
 body::before{
@@ -101,7 +128,7 @@ body::before{
 
 <img src="logo.png" class="avatar">
 
-<h2>定制订单系统</h2>
+<h2>录入订单系统</h2>
 
 <input id="name" placeholder="姓名：">
 <input id="region" placeholder="地区：">
@@ -135,33 +162,87 @@ function createOrder(){
     
   <div style="
   text-align:center;
-  font-size:34px;
+  font-size:32px;
   color:#ff4d88;
   font-weight:bold;
-  margin-top:-10px;
-  margin-bottom:-5px;
-  padding:15px;
+  margin-top:-5px;
+  margin-bottom:10px;
+  padding:10px;
   border-radius:12px;
 ">
-  🐶下单成功
+  <div style="color:#ff4d88;font-weight:bold;">
+已进入生产排单系统
+</div>
 </div>
   <br>
 
-  <div><span class="label">客户姓名：</span>${name}</div>
-    <div><span class="label">客户地区：</span>${region}</div>
-    <div><span class="label">狗狗体重：</span>${weight} kg</div>
-    <div><span class="label">下单日期：</span>${date}</div>
+    <div class="info-grid">
+
+  <div class="info-box">
+      <div class="info-title">👤 客户姓名</div>
+      <div class="info-data">${name}</div>
+  </div>
+
+  <div class="info-box">
+      <div class="info-title">📍 客户地区</div>
+      <div class="info-data">${region}</div>
+  </div>
+
+  <div class="info-box">
+      <div class="info-title">🐶 狗狗体重</div>
+      <div class="info-data">${weight} kg</div>
+  </div>
+
+  <div class="info-box">
+      <div class="info-title">📅 下单日期</div>
+      <div class="info-data">${date}</div>
+  </div>
+
+</div>
     <br>
 
-    <div>✔️ 已进入生产排单系统</div>
-    <div>🐾 当前状态：排单成功 / 等待建模 / 等待3D打印</div>
+    <div style="
+margin-top:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:5px;
+background:#f8f9fb;
+border-radius:12px;
+border:1px solid #eee;
+font-size:12px;
+">
+
+<div style="
+margin-top:-2px;
+display:flex;
+gap:30px;
+flex-wrap:wrap;
+">
+
+<div style="padding:6px 10px;background:#fff;border-radius:20px;border:1px solid #eee;">
+🟢 排单成功
+</div>
+
+<div style="padding:6px 10px;background:#fff;border-radius:20px;border:1px solid #eee;">
+📦 等待建模
+</div>
+
+<div style="padding:6px 10px;background:#fff;border-radius:20px;border:1px solid #eee;">
+⚙️ 生产排队
+</div>
+<div style="padding:6px 10px;background:#fff;border-radius:20px;border:1px solid #eee;">
+🚚 等待发货
+</div>
+
+</div>
   `;
 }
 
 function updateClock(){
   var now = new Date();
   document.getElementById("clock").innerHTML =
-  "系统时间：" + now.toLocaleString();
+  "🕒系统时间：" + now.toLocaleString();
 }
 
 setInterval(updateClock,1000);
